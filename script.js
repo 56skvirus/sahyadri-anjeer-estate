@@ -92,6 +92,30 @@ setInterval(changeSlide,4000);
   const splash = document.getElementById('sae-intro');
   if (!splash) return;
 
+  
+  // Animate the curved brand names around the logo
+  function animateIntroLetters(id, text, start, step) {
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    text.split('').forEach((character, index) => {
+      const span = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        'tspan'
+      );
+
+      span.textContent = character === ' ' ? '\u00a0' : character;
+      span.setAttribute('class', 'ch');
+      span.style.animationDelay = `${start + index * step}s`;
+
+      element.appendChild(span);
+    });
+  }
+
+  animateIntroLetters('tp1', 'SAHYADRI ANJEER ESTATE', 2.7, 0.045);
+  animateIntroLetters('tp2', 'PURANDAR • MAHARASHTRA', 3.9, 0.045);
+
+
   // Show once per browser tab session, not on every page refresh.
   try {
     if (sessionStorage.getItem('sae-intro-seen') === '1') {
