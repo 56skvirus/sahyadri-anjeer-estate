@@ -346,3 +346,48 @@ z-index:3;
     .section{padding:70px 0;}
     .progress-ring{width:42px;height:42px;bottom:16px;right:16px;}
   }
+
+
+/* -------- Welcome intro animation -------- */
+#sae-intro{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:#1b382d;
+  clip-path:circle(150% at 50% 50%);
+}
+#sae-intro.is-leaving{animation:sae-iris 1.05s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+#sae-intro.is-leaving .sae-intro-art{animation:sae-zoom 1.05s cubic-bezier(.7,0,.2,1) forwards}
+.sae-intro-art{width:min(88vmin,640px);height:auto;overflow:visible}
+.sae-intro-draw{fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:sae-draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+.sae-intro-pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:sae-pop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+.sae-intro-fade{opacity:0;animation:sae-fade .9s ease forwards}
+.sae-intro-char{opacity:0;animation:sae-fade .5s ease forwards}
+.sae-intro-leaf{opacity:0;transform-box:fill-box;transform-origin:100% 0%;animation:sae-leaf 1.2s cubic-bezier(.2,.8,.3,1) forwards,sae-sway 4s 3.4s ease-in-out infinite alternate}
+.sae-intro-leaf-right{transform-origin:0% 0%}
+.sae-intro-ripple{fill:none;stroke:#c79a32;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:sae-ripple 1.6s ease-out forwards}
+#sae-intro-enter,#sae-intro-skip{position:absolute;z-index:1;background:none;cursor:pointer;font-family:inherit}
+#sae-intro-enter{
+  bottom:max(6vh,24px);left:50%;transform:translateX(-50%);
+  opacity:0;animation:sae-fade .8s 4.4s ease forwards;
+  border:1px solid #c79a32;color:#faf5ef;font-size:1.05rem;
+  padding:.7em 1.7em;border-radius:999px;letter-spacing:.04em;
+}
+#sae-intro-enter:hover,#sae-intro-enter:focus-visible{background:#c79a32;color:#1b382d;outline:none}
+#sae-intro-skip{top:max(3vh,18px);right:20px;border:0;color:#faf5ef;opacity:.7;font-size:.95rem;padding:10px}
+#sae-intro-skip:hover,#sae-intro-skip:focus-visible{opacity:1;outline:1px solid #c79a32}
+@keyframes sae-iris{to{clip-path:circle(0% at 50% 50%)}}
+@keyframes sae-zoom{to{transform:scale(1.35);opacity:0}}
+@keyframes sae-draw{to{stroke-dashoffset:0}}
+@keyframes sae-pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes sae-fade{to{opacity:1}}
+@keyframes sae-leaf{from{opacity:0;transform:scale(.1) rotate(-30deg)}to{opacity:.85;transform:scale(1) rotate(0)}}
+@keyframes sae-sway{to{transform:rotate(-3deg)}}
+@keyframes sae-ripple{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
+@media(max-width:600px){
+  .sae-intro-art{width:min(94vw,560px);max-height:76vh}
+  #sae-intro-enter{bottom:max(5vh,22px);font-size:1rem}
+  #sae-intro-skip{right:14px;top:max(2vh,12px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #sae-intro,#sae-intro *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}

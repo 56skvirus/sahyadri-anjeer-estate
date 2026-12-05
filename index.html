@@ -59,11 +59,11 @@
       <div class="portrait-frame">
         <div class="slider">
 
-        <img src="farm1.jpg" class="slide active">
+        <img src="farm1.jpg" class="slide">
 
-        <img src="farm2.jpg" class="slide active">
+        <img src="farm2.jpg" class="slide">
 
-        <img src="farm3.jpg" class="slide active">
+        <img src="farm3.jpg" class="slide">
 
     </div>
         <span class="cap mono">Third-generation grower, Sonavri orchard</span>
@@ -501,6 +501,62 @@
     <circle class="fg" id="progressCircle" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"></circle>
     <circle class="center-dot" cx="26" cy="26" r="3"></circle>
   </svg>
+</div>
+
+
+<!-- Animated welcome intro -->
+<div id="sae-intro" role="dialog" aria-label="Welcome to Sahyadri Anjeer Estate">
+  <button id="sae-intro-skip" type="button">Skip</button>
+  <svg class="sae-intro-art" viewBox="0 0 1200 1200" aria-label="Sahyadri Anjeer Estate logo">
+  <defs>
+    <path id="top" d="M250 600 A350 350 0 0 1 950 600"/>
+    <path id="bot" d="M262 600 A338 338 0 0 0 938 600"/>
+  </defs>
+  <!-- outer rings -->
+  <circle class="sae-intro-draw" pathLength="1" cx="600" cy="600" r="580" stroke="#c79a32" stroke-width="20"/>
+  <circle class="sae-intro-draw" pathLength="1" cx="600" cy="600" r="540" stroke="#e0c47a" stroke-width="4" style="animation-delay:.3s"/>
+  <circle class="sae-intro-draw" pathLength="1" cx="600" cy="600" r="486" stroke="#c79a32" stroke-width="2" stroke-dasharray=".004 .006" style="animation-delay:.5s;stroke-dasharray:1"/>
+  <!-- cream disc -->
+  <circle class="sae-intro-fade" cx="600" cy="600" r="430" fill="#faf5ef" style="animation-delay:1s"/>
+  <circle class="sae-intro-draw" pathLength="1" cx="600" cy="600" r="430" stroke="#c79a32" stroke-width="10" style="animation-delay:.8s"/>
+  <circle class="sae-intro-draw" pathLength="1" cx="600" cy="600" r="404" stroke="#5a3250" stroke-width="2" style="animation-delay:1.2s"/>
+
+  <!-- leaves -->
+  <g class="sae-intro-leaf" style="animation-delay:2.4s,3.4s"><path fill="#67744a" d="M180 580C130 575 70 600 35 665C90 670 125 650 130 615C110 650 100 690 95 708C150 690 180 650 180 580Z"/></g>
+  <g transform="translate(1200,0) scale(-1,1)"><g class="sae-intro-leaf sae-intro-leaf-right" style="animation-delay:2.55s,3.6s"><path fill="#67744a" d="M180 580C130 575 70 600 35 665C90 670 125 650 130 615C110 650 100 690 95 708C150 690 180 650 180 580Z"/></g></g>
+
+  <!-- fig -->
+  <g class="sae-intro-pop" style="animation-delay:1.5s">
+    <circle cx="600" cy="530" r="186" fill="#5a3250" stroke="#3a2036" stroke-width="4"/>
+    <circle cx="600" cy="530" r="150" fill="none" stroke="#7d4a6f" stroke-width="3"/>
+    <circle cx="600" cy="530" r="118" fill="none" stroke="#7d4a6f" stroke-width="3"/>
+    <circle cx="600" cy="530" r="86" fill="none" stroke="#7d4a6f" stroke-width="3"/>
+  </g>
+  <circle class="sae-intro-ripple" cx="600" cy="530" r="186" style="animation-delay:1.9s"/>
+  <circle class="sae-intro-ripple" cx="600" cy="530" r="186" style="animation-delay:2.2s"/>
+  <g class="sae-intro-pop" style="animation-delay:1.9s"><circle cx="600" cy="530" r="55" fill="#c79a32" stroke="#e0c47a" stroke-width="3"/></g>
+  <g fill="#fff">
+    <circle class="sae-intro-pop" style="animation-delay:2.1s" cx="580" cy="502" r="6"/>
+    <circle class="sae-intro-pop" style="animation-delay:2.18s" cx="618" cy="500" r="6"/>
+    <circle class="sae-intro-pop" style="animation-delay:2.26s" cx="562" cy="522" r="6"/>
+    <circle class="sae-intro-pop" style="animation-delay:2.34s" cx="638" cy="518" r="6"/>
+    <circle class="sae-intro-pop" style="animation-delay:2.42s" cx="600" cy="530" r="7"/>
+    <circle class="sae-intro-pop" style="animation-delay:2.5s" cx="622" cy="540" r="6"/>
+    <circle class="sae-intro-pop" style="animation-delay:2.58s" cx="568" cy="548" r="6"/>
+    <circle class="sae-intro-pop" style="animation-delay:2.66s" cx="592" cy="558" r="6"/>
+    <circle class="sae-intro-pop" style="animation-delay:2.74s" cx="616" cy="558" r="6"/>
+  </g>
+
+  <!-- text -->
+  <text id="t1" font-family="'Courier New',monospace" font-size="46" letter-spacing="8" fill="#1b382d" text-anchor="middle"><textPath href="#top" startOffset="50%" id="tp1"></textPath></text>
+  <g class="sae-intro-fade" style="animation-delay:3.6s">
+    <text x="600" y="765" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="30" letter-spacing="3" fill="#1b382d">EST. 1994</text>
+    <line x1="520" y1="785" x2="680" y2="785" stroke="#c79a32" stroke-width="2"/>
+    <text x="600" y="815" text-anchor="middle" font-family="'Courier New',monospace" font-size="21" letter-spacing="5" fill="#67744a">PREMIUM ANJEER FIGS</text>
+  </g>
+  <text font-family="'Courier New',monospace" font-size="40" letter-spacing="6" fill="#5a3250" text-anchor="middle"><textPath href="#bot" startOffset="50%" id="tp2"></textPath></text>
+</svg>
+  <button id="sae-intro-enter" type="button">Enter the estate</button>
 </div>
 
 <script src="script.js"></script>

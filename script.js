@@ -86,3 +86,35 @@ function changeSlide(){
 
 
 setInterval(changeSlide,4000);
+
+// Sahyadri Anjeer Estate welcome intro
+(function(){
+  const splash = document.getElementById('sae-intro');
+  if (!splash) return;
+
+  // Show once per browser tab session, not on every page refresh.
+  try {
+    if (sessionStorage.getItem('sae-intro-seen') === '1') {
+      splash.remove();
+      return;
+    }
+  } catch (e) {}
+
+  let finished = false;
+  function leaveIntro(){
+    if (finished) return;
+    finished = true;
+    try { sessionStorage.setItem('sae-intro-seen', '1'); } catch (e) {}
+    splash.classList.add('is-leaving');
+    window.setTimeout(() => splash.remove(), 1100);
+  }
+
+  document.getElementById('sae-intro-enter')?.addEventListener('click', leaveIntro);
+  document.getElementById('sae-intro-skip')?.addEventListener('click', leaveIntro);
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    leaveIntro();
+  } else {
+    window.setTimeout(leaveIntro, 8000);
+  }
+})();
