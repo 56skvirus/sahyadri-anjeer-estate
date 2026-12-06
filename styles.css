@@ -233,6 +233,8 @@ z-index:3;
   .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:10px;}
   .g-item{border-radius:3px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;}
   .g-item .cap{font-family:'IBM Plex Mono',monospace;color:rgba(250,246,239,0.92);font-size:0.62rem;letter-spacing:0.05em;background:rgba(14,36,28,0.5);padding:6px 9px;border-radius:2px;}
+  .g-item img{object-position:center 35%;transition:opacity 1s ease;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .g-item .cap{position:relative;z-index:1;}
   .g-item.wide{grid-column:span 2;}
   .g-item.tall{grid-row:span 2;}
 
@@ -346,3 +348,35 @@ z-index:3;
     .section{padding:70px 0;}
     .progress-ring{width:42px;height:42px;bottom:16px;right:16px;}
   }
+
+
+/* -------- Original intro animation (scoped to splash) -------- */
+/* splash */
+#splash{position:fixed;inset:0;background:var(--forest);display:flex;align-items:center;justify-content:center;z-index:99999;
+clip-path:circle(150% at 50% 50%)}
+#splash.out{animation:iris 1.1s cubic-bezier(.7,0,.2,1) forwards}
+#splash.out svg{animation:zoom 1.1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes iris{to{clip-path:circle(0% at 50% 50%)}}
+@keyframes zoom{to{transform:scale(1.35);opacity:0}}
+#splash svg{width:min(88vmin,640px);height:auto;overflow:visible}
+#splash .draw{fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#splash .pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+#splash .fade{opacity:0;animation:fade .9s ease forwards}
+@keyframes fade{to{opacity:1}}
+#splash .ch{opacity:0;animation:fade .5s ease forwards}
+#splash .leaf{opacity:0;transform-box:fill-box;transform-origin:100% 0%;animation:leaf 1.2s cubic-bezier(.2,.8,.3,1) forwards,sway 4s 3.4s ease-in-out infinite alternate}
+#splash .leafR{transform-origin:0% 0%}
+@keyframes leaf{from{opacity:0;transform:scale(.1) rotate(-30deg)}to{opacity:.85;transform:scale(1) rotate(0)}}
+@keyframes sway{to{transform:rotate(-3deg)}}
+#splash .ripple{fill:none;stroke:var(--gold);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:ripple 1.6s ease-out forwards}
+@keyframes ripple{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
+#splash #enter{position:absolute;bottom:max(6vh,24px);left:50%;transform:translateX(-50%);opacity:0;animation:fade .8s 4.4s ease forwards;
+background:none;border:1px solid var(--gold);color:var(--cream);font:inherit;font-size:1.15rem;padding:.55em 1.6em;border-radius:999px;cursor:pointer;letter-spacing:.04em}
+#splash #enter:hover,#splash #enter:focus-visible{background:var(--gold);color:var(--forest);outline:none}
+#splash #skip{position:absolute;top:max(3vh,18px);right:20px;background:none;border:0;color:var(--cream);opacity:.6;font:inherit;font-size:1rem;cursor:pointer}
+#splash #skip:hover,#splash #skip:focus-visible{opacity:1;outline:1px solid var(--gold)}
+
+@media (prefers-reduced-motion:reduce){#splash,#splash *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+.drip-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}

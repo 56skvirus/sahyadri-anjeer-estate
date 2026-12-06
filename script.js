@@ -86,3 +86,55 @@ function changeSlide(){
 
 
 setInterval(changeSlide,4000);
+
+// Original Sahyadri Anjeer Estate intro animation
+(function(){
+  function letters(id,str,start,step){
+    var el=document.getElementById(id);
+    str.split("").forEach(function(c,i){
+      var s=document.createElementNS("http://www.w3.org/2000/svg","tspan");
+      s.textContent=c===" "?"\u00a0":c;
+      s.setAttribute("class","ch");
+      s.style.animationDelay=(start+i*step)+"s";
+      el.appendChild(s);
+    });
+  }
+  letters("tp1","SAHYADRI ANJEER ESTATE",2.7,.045);
+  letters("tp2","PURANDAR \u2022 MAHARASHTRA",3.9,.045);
+
+  var splash=document.getElementById("splash"),done=false;
+  function leave(){
+    if(done)return;done=true;
+    splash.classList.add("out");
+    setTimeout(function(){splash.style.display="none";},1150);
+  }
+  document.getElementById("enter").addEventListener("click",leave);
+  document.getElementById("skip").addEventListener("click",leave);
+  setTimeout(leave,8000);
+})();
+
+// Gallery: tiles slowly cycle through their photos (crossfade)
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.g-item[data-slides]').forEach(function(tile, t){
+    var slides = tile.dataset.slides.split(';').map(function(s){ var p = s.split('|'); return {src:p[0], cap:p[1]}; });
+    if (slides.length < 2) return;
+    var i = 0, cap = tile.querySelector('.cap');
+    function next(){
+      if (document.hidden) return;
+      var j = (i + 1) % slides.length, cur = tile.querySelector('img:last-of-type');
+      var img = new Image();
+      img.alt = slides[j].cap; img.style.opacity = 0;
+      img.onload = function(){
+        tile.insertBefore(img, cap);
+        img.getBoundingClientRect();
+        img.style.opacity = 1;
+        if (cap) cap.textContent = slides[j].cap;
+        i = j;
+        setTimeout(function(){ var imgs = tile.querySelectorAll('img'); while (imgs.length > 1) { imgs[0].remove(); imgs = tile.querySelectorAll('img'); } }, 1100);
+      };
+      img.src = slides[j].src;
+    }
+    setTimeout(function(){ setInterval(next, 4500); }, 1500 + t * 650);
+  });
+})();
